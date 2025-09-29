@@ -1,0 +1,177 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  max-width: 800px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+.input-section {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  align-items: center;
+}
+
+#textInput {
+  flex: 1;
+  padding: 15px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+#textInput:focus {
+  border-color: #667eea;
+}
+
+#addButton {
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#addButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.text-display {
+  min-height: 200px;
+  border: 2px dashed #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.character {
+  display: inline-block;
+  padding: 3px 5px;
+  margin: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  position: relative;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.character:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+}
+
+.character.selected {
+  background-color: #667eea;
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.character.dragging {
+  opacity: 0.7;
+  transform: scale(1.2) rotate(5deg);
+  z-index: 1000;
+  position: absolute;
+  pointer-events: none;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.selection-rectangle {
+  position: absolute;
+  border: 2px solid #667eea;
+  background-color: rgba(102, 126, 234, 0.1);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.drop-indicator {
+  position: absolute;
+  width: 2px;
+  height: 25px;
+  background-color: #e74c3c;
+  border-radius: 1px;
+  display: none;
+  z-index: 998;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.instructions {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  width: 100%;
+}
+
+.instructions h3 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.instructions ul {
+  color: #666;
+  line-height: 1.6;
+}
+
+.instructions li {
+  margin-bottom: 8px;
+}
+
+.space-char {
+  background-color: rgba(200, 200, 200, 0.3);
+  min-width: 8px;
+}
+
+.space-char.selected {
+  background-color: rgba(102, 126, 234, 0.8);
+}
